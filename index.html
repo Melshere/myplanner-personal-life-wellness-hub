@@ -491,6 +491,19 @@
 #modalCard.recipe-detail-card .rb-modal{width:100%;height:auto;max-height:none;min-height:0}
 #modalCard.recipe-detail-card .rb-mb{min-height:0;flex:none;overflow:visible}
 #modalCard.recipe-detail-card .rb-hero{height:clamp(160px,24vh,260px)}
+#modalBackdrop.recipe-photo-backdrop{padding:8px;background:rgba(0,0,0,.88)}
+#modalCard.recipe-photo-card{width:min(96vw,1100px);max-width:none;height:min(92vh,900px);max-height:92vh;overflow:hidden;padding:0;background:#111}
+.rb-photo-viewer{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.rb-photo-viewer img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.rb-photo-viewer .rb-x{position:absolute;right:12px;top:12px;z-index:2;background:rgba(255,255,255,.92)}
+.rb-hero img[data-rb-photo-view],.rb-step-img{cursor:zoom-in}
+.rb-hero .rb-photo-zoom{position:absolute;left:12px;right:auto;top:12px;z-index:4;background:rgba(255,255,255,.92);color:#222}
+.rb-timer-panel{padding:12px;border-radius:16px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.rb-timer-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rb-timer-title{font-size:13px;font-weight:700}
+.rb-timer-display{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.rb-timer-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+#modalCard.recipe-detail-card .rb-timer-controls input{width:76px;padding:7px 9px;border-radius:10px;border:1px solid var(--border-soft);background:var(--bg-card);color:var(--text-main)}
 .rb-mh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 18px 8px}
 .rb-mb{padding:8px 18px 16px;overflow-y:auto;flex:1}
 .rb-foot{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--border-soft);background:var(--bg-card)}
@@ -1133,8 +1146,8 @@ Object.assign(I18N.en, {
     function openModal(html) {
       const bd = document.getElementById('modalBackdrop');
       const card = document.getElementById('modalCard');
-      bd.classList.remove('recipe-detail-backdrop');
-      card.classList.remove('recipe-detail-card');
+      bd.classList.remove('recipe-detail-backdrop', 'recipe-photo-backdrop');
+      card.classList.remove('recipe-detail-card', 'recipe-photo-card');
       card.innerHTML = html;
       bd.classList.remove('hidden');
       bd.classList.add('flex');
@@ -10428,23 +10441,98 @@ function rbApplyFilter() {
 }
 
 /* Halaman detail resep (mode baca) */
+let recipeTimerInterval = null;
+let recipeTimerDeadline = 0;
+
+function rbUpdateRecipeTimer() {
+  if (!recipeTimerDeadline) return;
+  const seconds = Math.max(0, Math.ceil((recipeTimerDeadline - Date.now()) / 1000));
+  const display = document.getElementById('rbTimerDisplay');
+  const status = document.getElementById('rbTimerStatus');
+  const stop = document.querySelector('[data-rb-timer-stop]');
+  if (display) display.textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+  if (seconds > 0) {
+    if (status) status.textContent = LH('Sedang berjalan', 'Running');
+    if (stop) stop.hidden = false;
+    return;
+  }
+  clearInterval(recipeTimerInterval);
+  recipeTimerInterval = null;
+  recipeTimerDeadline = 0;
+  if (status) status.textContent = LH('Selesai!', 'Finished!');
+  if (stop) stop.hidden = true;
+  showToast(LH('Timer masak selesai!', 'Cooking timer finished!'));
+}
+
+function rbStartRecipeTimer() {
+  const minutes = Number(document.getElementById('rbTimerMinutes')?.value);
+  if (!Number.isFinite(minutes) || minutes < 1 || minutes > 999) {
+    showToast(LH('Masukkan durasi 1–999 menit.', 'Enter a duration from 1–999 minutes.'));
+    return;
+  }
+  clearInterval(recipeTimerInterval);
+  recipeTimerDeadline = Date.now() + minutes * 60 * 1000;
+  recipeTimerInterval = setInterval(rbUpdateRecipeTimer, 1000);
+  rbUpdateRecipeTimer();
+}
+
+function rbStopRecipeTimer() {
+  clearInterval(recipeTimerInterval);
+  recipeTimerInterval = null;
+  recipeTimerDeadline = 0;
+  const display = document.getElementById('rbTimerDisplay');
+  const status = document.getElementById('rbTimerStatus');
+  const stop = document.querySelector('[data-rb-timer-stop]');
+  if (display) display.textContent = '00:00';
+  if (status) status.textContent = LH('Dihentikan', 'Stopped');
+  if (stop) stop.hidden = true;
+}
+
+function openRecipePhoto(src, title, recipeId) {
+  openModal(`
+    <div class="rb-photo-viewer">
+      <button type="button" data-rb-photo-close="${escRB(recipeId)}" class="rb-x" aria-label="${LH('Kembali ke resep', 'Back to recipe')}"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <img src="${escRB(src)}" alt="${escRB(title)}">
+    </div>
+  `);
+  document.getElementById('modalBackdrop').classList.add('recipe-photo-backdrop');
+  document.getElementById('modalCard').classList.add('recipe-photo-card');
+  lucide.createIcons();
+}
+
 function openRecipeDetail(id) {
   const r = ((state.kitchen || {}).recipes || []).find(x => x.id === id); if (!r) return;
   const c = rbCourse(r), photo = !!r.coverPhoto, ings = r.ingredients || [], steps = r.steps || [];
   openModal(`
   <div class="rb-modal">
     <div class="rb-hero ${photo ? '' : 'rb-nophoto'}" ${photo ? '' : `style="${rbGrad(r)}"`}>
-      ${photo ? `<img src="${escRB(r.coverPhoto)}" alt="">` : `<span class="rb-initial">${escRB((r.title || '?').trim().charAt(0).toUpperCase())}</span>`}
+      ${photo ? `<img src="${escRB(r.coverPhoto)}" data-rb-photo-view="${escRB(r.id)}" alt="${escRB(r.title)}">` : `<span class="rb-initial">${escRB((r.title || '?').trim().charAt(0).toUpperCase())}</span>`}
       <button data-rb-close class="rb-x" aria-label="${LH('Tutup', 'Close')}"><i data-lucide="x" class="w-4 h-4"></i></button>
+      ${photo ? `<button type="button" data-rb-photo-view="${escRB(r.id)}" class="rb-x rb-photo-zoom" aria-label="${LH('Perbesar foto', 'Enlarge photo')}"><i data-lucide="maximize-2" class="w-4 h-4"></i></button>` : ''}
       <div class="rb-hero-text"><span class="rb-badge" style="--c:${c.c}"><i data-lucide="${c.ico}"></i><span>${escRB(r.course || LH('Resep', 'Recipe'))}</span></span><h2>${escRB(r.title)}</h2></div>
     </div>
     <div class="rb-mb">
       <div class="rb-specs">${rbSpecs(r, false)}</div>
+      <section class="rb-timer-panel">
+        <div class="rb-timer-top">
+          <span class="rb-timer-title">⏱️ ${LH('Timer masak', 'Cooking timer')}</span>
+          <output id="rbTimerDisplay" class="rb-timer-display">00:00</output>
+        </div>
+        <div class="rb-timer-controls">
+          <label class="inline-flex items-center gap-2">${LH('Durasi', 'Duration')}
+            <input id="rbTimerMinutes" type="number" min="1" max="999" value="${Number(r.bakeMinutes) || 10}" aria-label="${LH('Durasi timer dalam menit', 'Timer duration in minutes')}">
+            ${LH('mnt', 'min')}
+          </label>
+          <button type="button" data-rb-timer-start class="btn-primary px-3 py-2 rounded-xl text-xs font-semibold">${LH('Mulai', 'Start')}</button>
+          <button type="button" data-rb-timer-stop class="px-3 py-2 rounded-xl text-xs font-semibold subtle-surface" hidden>${LH('Stop', 'Stop')}</button>
+          <span id="rbTimerStatus" class="text-xs text-muted">${LH('Siap', 'Ready')}</span>
+        </div>
+      </section>
       ${ings.length ? `<div class="rb-h"><i data-lucide="shopping-basket"></i>${LH('Bahan-bahan', 'Ingredients')}</div>
         <ul class="rb-ings">${ings.map(x => `<li><label><input type="checkbox"><span>${escRB(rbIngText(x))}</span></label></li>`).join('')}</ul>` : ''}
       ${steps.length ? `<div class="rb-h"><i data-lucide="list-ordered"></i>${LH('Langkah-langkah', 'Steps')}</div>
         <ol class="rb-steps">${steps.map((s, i) => `<li><span class="rb-num">${i + 1}</span><div class="min-w-0 flex-1"><p class="text-sm" style="white-space:pre-wrap">${escRB(typeof s === 'string' ? s : s.text)}</p>
-          ${s && s.photo ? `<img class="rb-step-img" src="${escRB(s.photo)}" loading="lazy" alt="">` : ''}</div></li>`).join('')}</ol>` : ''}
+          ${s && s.photo ? `<img class="rb-step-img" src="${escRB(s.photo)}" data-rb-photo-view="${escRB(r.id)}" loading="lazy" alt="${escRB(r.title)} — ${i + 1}">` : ''}</div></li>`).join('')}</ol>` : ''}
       ${!ings.length && !steps.length ? `<p class="rb-empty">${LH('Belum ada bahan atau langkah. Ketuk Ubah untuk menambah ✏️', 'No ingredients or steps yet. Tap Edit to add some ✏️')}</p>` : ''}
     </div>
     <div class="rb-foot">
@@ -10454,6 +10542,7 @@ function openRecipeDetail(id) {
   </div>`);
   document.getElementById('modalBackdrop').classList.add('recipe-detail-backdrop');
   document.getElementById('modalCard').classList.add('recipe-detail-card');
+  if (recipeTimerDeadline) rbUpdateRecipeTimer();
   lucide.createIcons();
 }
 
@@ -10465,6 +10554,13 @@ function bindRecipeBookV2() {
     const t = ev.target;
     if (t.closest('.rb-actions')) return;                         // tombol edit/hapus milikmu jalan sendiri
     let el;
+    if ((el = t.closest('[data-rb-photo-close]'))) return openRecipeDetail(el.dataset.rbPhotoClose);
+    if ((el = t.closest('[data-rb-photo-view]'))) {
+      const recipe = ((state.kitchen || {}).recipes || []).find(r => r.id === el.dataset.rbPhotoView);
+      return openRecipePhoto(el.currentSrc || el.src || (recipe && recipe.coverPhoto), el.alt || (recipe && recipe.title), el.dataset.rbPhotoView);
+    }
+    if ((el = t.closest('[data-rb-timer-start]'))) return rbStartRecipeTimer();
+    if ((el = t.closest('[data-rb-timer-stop]'))) return rbStopRecipeTimer();
     if ((el = t.closest('[data-rb-close]')))  return closeModal();
     if ((el = t.closest('[data-rb-edit]')))   { closeModal(); return openAddRecipeModal(el.dataset.rbEdit); }
     if ((el = t.closest('[data-rb-add]')))    return openAddRecipeModal();
