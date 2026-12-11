@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#e11d48" />
-  <link rel="manifest" id="pwaManifest" />
+  <meta name="description" content="Personal life, journal, calendar, wellness, and finance planner." />
+  <link rel="manifest" id="pwaManifest" href="manifest.json" />
   <title>MyPlanner — Personal Life &amp; Wellness Hub</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MyPlanner" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23db2777'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-size='78' font-family='Georgia,serif' fill='white'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -8453,8 +8454,14 @@ Roti Gandum 22500</textarea>
     }
     if (state.lifehub.activeWorkout.running) startWorkoutTimer();
 
-    // Dynamic PWA Manifest + Install Prompt + Backup/Restore
+    // Register Service Worker & fallback PWA Manifest for standalone/file mode
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
     (function setupPwaManifest() {
+      if (location.protocol === 'http:' || location.protocol === 'https:') return;
       try {
         const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23e11d48'/%3E%3Ctext x='256' y='318' text-anchor='middle' font-size='230' font-family='Georgia,serif' fill='white'%3EM%3C/text%3E%3C/svg%3E";
         const manifest = {
