@@ -1033,10 +1033,19 @@ Object.assign(I18N.en, {
       }
     }
 
+    let lastSaveErrorToastAt = 0;
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) { /* Ignore storage quota/sandbox errors */ }
+        return true;
+      } catch (e) {
+        console.error('MyPlanner could not save data to browser storage:', e);
+        if (Date.now() - lastSaveErrorToastAt > 5000) {
+          lastSaveErrorToastAt = Date.now();
+          showToast('Data gagal disimpan. Penyimpanan browser mungkin penuh atau dibatasi; unduh backup dan kurangi foto/file besar.');
+        }
+        return false;
+      }
     }
 
     function applyTheme() {
@@ -9492,7 +9501,16 @@ const BACKUP_KEY  = 'myplanner_backup_prelogin';
 function getSession() {
   try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { return null; }
 }
-function setSession(data) { localStorage.setItem(SESSION_KEY, JSON.stringify(data)); }
+function setSession(data) {
+  try {
+    localStorage.setItem(SESSION_KEY, JSON.stringify(data));
+    return true;
+  } catch (e) {
+    console.error('MyPlanner could not save the sign-in session:', e);
+    showToast('Sesi login gagal disimpan di browser. Periksa ruang penyimpanan browser.');
+    return false;
+  }
+}
 
 /* Cadangan satu kali sebelum gate pertama muncul. */
 function backupOnce() {
@@ -9533,7 +9551,7 @@ function showWelcomeGate() {
   document.body.appendChild(el);
 
   const enter = (sess) => {
-    setSession(sess);
+    if (!setSession(sess)) return;
     el.remove();
     render();
   };
@@ -9554,9 +9572,10 @@ function showWelcomeGate() {
       el.querySelector('#gate-err').style.display = 'block';
       return;
     }
-    state.profile.name  = name || state.profile.name;
+    state.profile.name  = name || state.profile.name || email.split('@')[0];
     state.profile.email = email;          // hanya mengisi field profil, tidak menyentuh data lain
-    saveState();
+    state.profile.onboarded = true;
+    if (!saveState()) return;
     enter({ email, at: Date.now() });
   };
   el.querySelector('#gate-guest').onclick = () => enter({ guest: true, at: Date.now() });
@@ -10564,15 +10583,27 @@ function rbCompressImage(file, maxW = 900, quality = 0.82) {   // sampul: 900, f
       r.onload = () => {
         try {
           const parsed = JSON.parse(String(r.result || '{}'));
-          if (parsed && typeof parsed === 'object') {
-            state = { ...JSON.parse(JSON.stringify(defaultState)), ...parsed };
-            saveState(); applyTheme(); closeModal(); render();
-            showToast('Data backup berhasil dipulihkan!');
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid backup shape');
+          const previousState = state;
+          const base = JSON.parse(JSON.stringify(defaultState));
+          state = {
+            ...base,
+            ...parsed,
+            profile: { ...base.profile, ...(parsed.profile || {}) },
+            privacy: { ...base.privacy, ...(parsed.privacy || {}) },
+            customTheme: { ...base.customTheme, ...(parsed.customTheme || {}) }
+          };
+          if (!saveState()) {
+            state = previousState;
+            return;
           }
+          applyTheme(); closeModal(); render();
+          showToast('Data backup berhasil dipulihkan!');
         } catch (err) {
           showToast('File backup tidak valid');
         }
       };
+      r.onerror = () => showToast('File backup gagal dibaca. Coba pilih file JSON lain.');
       r.readAsText(f);
     };
   </script>
