@@ -371,7 +371,7 @@
     // =========================================================
     // 1. STATE & PERSISTENCE
     // =========================================================
-    const STORAGE_KEY = 'planner_mel_upgraded_v1';
+    const STORAGE_KEY = 'myplanner_fresh_v2';
 
     const ACCENT_PRESETS = [
       { name: 'Vibrant Coral × Sage', hex: '#e11d48', hover: '#be123c', sec: '#d1fae5', secText: '#065f46' },
@@ -492,33 +492,25 @@
         lockJournal: false,
         lockMental: false
       },
-      diaryEntries: [
-        { id: 'd1', date: '2026-12-10', mood: 'Tenang', title: 'Hari yang lebih tertata', text: 'Senang rasanya semua rencana harian, keuangan, dan catatan pribadi akhirnya rapi di satu tempat.', important: true }
-      ],
+      diaryEntries: [],
       deviceMode: 'auto', // 'auto' | 'mobile' | 'ipad' | 'desktop'
       widgets: JSON.parse(JSON.stringify(DEFAULT_WIDGETS)),
       quoteBoard: {
         activeIdx: 0,
-        items: [
-          { id: 'qb1', quote: 'Pelan-pelan saja, yang penting tetap bertumbuh setiap hari.', author: 'Pengingat Diri', paper: '#fffbeb', sticker: '★' },
-          { id: 'qb2', quote: 'Kamu tidak harus menyelesaikan semuanya hari ini, cukup satu langkah baik.', author: 'Daily Note', paper: '#fdf2f8', sticker: '✿' },
-          { id: 'qb3', quote: 'Istirahat juga bagian dari proses menjadi lebih kuat.', author: 'Self Care', paper: '#ecfdf5', sticker: '✦' }
-        ]
+        items: []
       },
-      calendarEvents: [
-        { id: 'ce1', date: '2026-12-10', title: 'Evaluasi Target Akhir Tahun', time: '19:30', tag: 'Penting', color: '#e11d48' },
-        { id: 'ce2', date: '2026-12-15', title: 'Hari Gajian & Atur Budget', time: '09:00', tag: 'Keuangan', color: '#10b981' },
-        { id: 'ce3', date: '2026-12-25', title: 'Libur Natal & Kumpul Keluarga', time: '10:00', tag: 'Hari Penting', color: '#f59e0b' }
-      ],
+      calendarEvents: [],
       sidebarOpen: true,
       homeSwipeMode: false,
       gsheetWebhook: '',
       calViewYear: 2026,
       calViewMonth: 11,
-      calSelectedDate: '2026-12-10',
+      calSelectedDate: '2026-12-11',
       profile: {
         onboarded: false,
         name: '',
+        email: '',
+        avatar: '',
         gender: 'female',
         age: 24,
         heightCm: 160,
@@ -548,21 +540,17 @@
       accentHover: '#be185d',
       secColor: '#d1fae5',
       secTextColor: '#065f46',
-      selectedDate: '2026-12-10',
-      reminders: [
-        { id: 'r1', title: 'Lengkapi 2 metode pembayaran transaksi', time: 'Hari ini · 19:00', category: 'Uang', done: false },
-        { id: 'r2', title: 'Minum vitamin & catat check-in haid', time: 'Setiap hari · 20:30', category: 'Haid', done: false },
-        { id: 'r3', title: 'Upper Body Workout di Gym', time: 'Jumat · 17:30', category: 'Life Hub', done: false }
-      ],
+      selectedDate: '2026-12-11',
+      reminders: [],
       journal: {
         mood: 'Tenang',
-        didToday: 'Menata prioritas dan catatan harian di MyPlanner.',
-        ateToday: 'Matcha latte & roti panggang.',
-        highlight: 'Akhirnya bisa rapikan semua catatan di satu tempat.',
+        didToday: '',
+        ateToday: '',
+        highlight: '',
         photos: [],
         handwritingDataUrl: '',
-        bookMode: 'page', // 'shelf' | 'cover' | 'page'
-        activeTool: 'select', // 'select' | 'pen' | 'highlighter' | 'eraser' | 'text'
+        bookMode: 'page',
+        activeTool: 'select',
         penColor: '#18181b',
         penWidth: 3,
         hlColor: '#fef08a',
@@ -571,22 +559,21 @@
         zoom: 1,
         pageLocked: false,
         notebooks: [
-          { id: 'nb1', title: "My Daily Journal", coverStyle: 'coquette', coverImage: '' },
-          { id: 'nb2', title: 'Food & Matcha Diary', coverStyle: 'sage', coverImage: '' }
+          { id: 'nb1', title: 'My Daily Journal', coverStyle: 'coquette', coverImage: '' }
         ],
         activeNotebookId: 'nb1',
-        spreadMode: 'single', // 'single' (vertical 1 page) or 'book' (2-page spread)
+        spreadMode: 'single',
         coverStyle: 'coquette',
-        coverTitle: "My Digital Journal",
+        coverTitle: 'My Digital Journal',
         coverCustomColor: '#f9a8d4',
         coverImage: '',
         currentPageIdx: 0,
         pages: [
           {
             id: 'jp1',
-            dateLabel: '10 Desember 2026',
+            dateLabel: '',
             showDate: true,
-            title: 'WEEK RECAP & FOOD DIARY',
+            title: '',
             body: '',
             paperBg: '#fdf8f3',
             paperPattern: 'grid',
@@ -596,68 +583,24 @@
             stickers: [],
             photos: [],
             handwritingDataUrl: '',
-            items: [
-              { id: 'ji1', type: 'text', x: 18, y: 20, w: 260, rot: -1, text: 'WEEK RECAP & FOOD DIARY ✨', fontFamily: 'Playfair Display', fontSize: 18, color: '#831843' },
-              { id: 'ji2', type: 'text', x: 22, y: 74, w: 250, rot: 0, text: 'Hari ini akhirnya bisa rapikan semua catatan di satu tempat. Sorenya minum matcha latte sambil nyusun rencana minggu depan.', fontFamily: 'Caveat', fontSize: 19, color: '#3f2e26' },
-              { id: 'ji3', type: 'sticker', x: 235, y: 18, w: 46, rot: 12, emoji: '🎀' },
-              { id: 'ji4', type: 'sticker', x: 24, y: 210, w: 42, rot: -10, emoji: '🌸' },
-              { id: 'ji5', type: 'sticker', x: 220, y: 230, w: 44, rot: 8, emoji: '☕' }
-            ]
-          },
-          {
-            id: 'jp2',
-            dateLabel: '11 Desember 2026',
-            title: 'MOODBOARD & WISHLIST',
-            body: 'Lagi pengen suasana yang tenang, warna soft pink & sage green, plus mulai nabung buat liburan ke Jogja.',
-            paperBg: '#fce7f3',
-            paperPattern: 'lined',
-            fontFamily: 'Patrick Hand',
-            textColor: '#831843',
-            stickers: ['💖', '⭐', '☕'],
-            photos: [],
-            handwritingDataUrl: ''
+            items: []
           }
         ]
       },
       garden: {
-        mode: 'auto', // 'auto' | 'flower' | 'pet'
-        flower: 'bouquet_pastel', // 'bouquet_pastel' | 'bouquet_sunny' | 'bouquet_peony'
-        pet: 'pet_cat', // 'pet_cat' | 'pet_dog' | 'pet_shiba'
-        xp: 10,
+        mode: 'auto',
+        flower: 'bouquet_pastel',
+        pet: 'pet_cat',
+        xp: 0,
         lastPetMsg: ''
       },
-      todos: [
-        { id: 't1', text: 'Belanja bahan baking mingguan', date: '2026-12-10', time: '19:30', priority: 'Tinggi', done: false },
-        { id: 't2', text: 'Cek tagihan internet bulanan', date: '2026-12-12', time: '12:00', priority: 'Sedang', done: true }
-      ],
-      wishlist: [
-        { id: 'wl1', name: 'Apple Pencil Tips Cadangan', price: 299000, note: 'Biar nulis di jurnal makin presisi', photo: '', done: false },
-        { id: 'wl2', name: 'Matcha Ceremonial Tin', price: 185000, note: 'Untuk resep cheesecake', photo: '', done: false }
-      ],
-      groceries: [
-        { id: 'gr1', name: 'Susu Oatside 1L', qty: '2 kotak', category: 'Bahan Dapur', price: 76000, done: false },
-        { id: 'gr2', name: 'Telur Omega', qty: '1 tray', category: 'Protein', price: 32000, done: true },
-        { id: 'gr3', name: 'Bayam & Brokoli', qty: '2 ikat', category: 'Sayur & Buah', price: 24000, done: false },
-        { id: 'gr4', name: 'Sabun Cuci Piring', qty: '1 pouch', category: 'Kebutuhan Rumah', price: 18000, done: false }
-      ],
+      todos: [],
+      wishlist: [],
+      groceries: [],
       finance: {
-        budget: 3800000,
-        wallets: [
-          { id: 'w1', name: 'BANK / SEABANK', balance: 1450000 },
-          { id: 'w2', name: 'BANK / BNI', balance: 980000 },
-          { id: 'w3', name: 'Spay Mel', balance: 320000 },
-          { id: 'w4', name: 'Dana', balance: 290000 },
-          { id: 'w5', name: 'Gopay', balance: 410000 },
-          { id: 'w6', name: 'TUNAI / Cash', balance: 276572 }
-        ],
-        expenses: [
-          { id: 'e1', title: 'Salep Scabimite', amount: 70400, category: 'Kesehatan', walletId: 'w5', date: '2026-12-10' },
-          { id: 'e2', title: 'Citirizine 10mg', amount: 3028, category: 'Kesehatan', walletId: '', date: '2026-12-10' },
-          { id: 'e3', title: 'Kopi & Roti Pagi', amount: 42000, category: 'Makanan', walletId: 'w4', date: '2026-12-09' },
-          { id: 'e4', title: 'Sabun & Kebutuhan Rumah', amount: 118400, category: 'Kebutuhan', walletId: 'w1', date: '2026-12-08' },
-          { id: 'e5', title: 'Ojek Online', amount: 24000, category: 'Transportasi', walletId: 'w5', date: '2026-12-07' },
-          { id: 'e6', title: 'Bahan Kue Matcha', amount: 75000, category: 'Belanja Dapur', walletId: '', date: '2026-12-06' }
-        ]
+        budget: 0,
+        wallets: [],
+        expenses: []
       },
       period: {
         calYear: 2026,
@@ -665,207 +608,91 @@
         activeGuidePhase: 'Luteal',
         cycleLength: 28,
         periodLength: 5,
-        history: [
-          { id: 'p1', start: '2026-11-13', end: '2026-11-17', days: 5, status: 'Selesai', note: 'Siklus teratur, kram ringan hari 1' },
-          { id: 'p2', start: '2026-10-16', end: '2026-10-20', days: 5, status: 'Selesai', note: 'Normal' },
-          { id: 'p3', start: '2026-09-18', end: '2026-09-22', days: 5, status: 'Selesai', note: 'Sedikit lelah di hari ke-2' }
-        ],
-        checkin: { flow: 'Tidak ada', mood: 'Tenang', symptoms: ['Kram ringan'] }
+        history: [],
+        checkin: { flow: 'Tidak ada', mood: 'Tenang', symptoms: [] }
       },
       kitchen: {
         subTab: 'resep',
-        viewMode: 'shelf', // 'shelf' | 'book'
+        viewMode: 'shelf',
         pantryChecked: [],
-        pantryExtras: ['Ayam', 'Telur', 'Butter', 'Matcha', 'Cream Cheese', 'Biskuit', 'Tepung', 'Gula', 'Saus Teriyaki', 'Bawang Putih'],
+        pantryExtras: [],
         searchQuery: '',
         filterMethod: 'Semua',
         filterCourse: 'Semua',
         currentSlideIndex: 0,
-        recipes: [
-          {
-            id: 'rec1',
-            title: 'No-Bake Matcha Cheesecake',
-            method: 'Non-Oven',
-            course: 'Dessert',
-            tempC: null,
-            bakeMinutes: null,
-            prepTime: '25 menit + dingin 3 jam',
-            coverPhoto: '',
-            ingredients: ['200g cream cheese', '100ml whipping cream', '1.5 sdm bubuk matcha', '120g biskuit Marie + 50g butter'],
-            steps: [
-              { text: 'Hancurkan biskuit lalu campur dengan butter leleh, padatkan di dasar loyang.', photo: '' },
-              { text: 'Kocok cream cheese, gula halus, dan matcha hingga lembut lalu tuang ke loyang.', photo: '' },
-              { text: 'Dinginkan di kulkas minimal 3 jam tanpa oven hingga set sempurna.', photo: '' }
-            ]
-          },
-          {
-            id: 'rec2',
-            title: 'Soft Butter Cookies Vanilla',
-            method: 'Baking',
-            course: 'Dessert',
-            tempC: 170,
-            bakeMinutes: 15,
-            prepTime: '35 menit',
-            coverPhoto: '',
-            ingredients: ['150g unsalted butter', '80g gula halus', '1 kuning telur', '200g tepung protein rendah', '1 sdt vanilla'],
-            steps: [
-              { text: 'Kocok butter dan gula halus 2 menit hingga pucat, masukkan kuning telur & vanilla.', photo: '' },
-              { text: 'Masukkan tepung sambil diayak, aduk lipat lalu spuitkan di atas loyang.', photo: '' },
-              { text: 'Panggang di oven suhu 170°C selama 15 menit hingga pinggiran keemasan.', photo: '' }
-            ]
-          },
-          {
-            id: 'rec3',
-            title: 'Ayam Teriyaki Rice Bowl',
-            method: 'Masak',
-            course: 'Main Course',
-            tempC: null,
-            bakeMinutes: null,
-            prepTime: '20 menit',
-            coverPhoto: '',
-            ingredients: ['250g paha ayam fillet', '2 sdm saus teriyaki', '1 siung bawang putih', 'Nasi hangat & wijen'],
-            steps: [
-              { text: 'Tumis bawang putih hingga harum, masukkan potongan ayam sampai berubah warna.', photo: '' },
-              { text: 'Tuang saus teriyaki dan sedikit air, masak hingga mengental dan meresap.', photo: '' }
-            ]
-          }
-        ],
+        recipes: [],
         mealPrep: {
-          Senin: 'Ayam Teriyaki Rice Bowl',
-          Selasa: 'Tumis Brokoli & Telur',
+          Senin: '',
+          Selasa: '',
           Rabu: '',
-          Kamis: 'No-Bake Matcha Cheesecake',
+          Kamis: '',
           Jumat: '',
-          Sabtu: 'Soft Butter Cookies Vanilla',
+          Sabtu: '',
           Minggu: ''
         }
       },
       calories: {
         program: 'defisit',
-        tdee: 2150,
+        tdee: 2000,
         dailyTarget: 1650,
-        startWeight: 58,
-        currentWeight: 57.5,
-        targetWeight: 54,
+        startWeight: 55,
+        currentWeight: 55,
+        targetWeight: 52,
         weekNum: 1,
         targets: { protein: 110, carbs: 175, fat: 55, fiber: 30, vitamin: 4, sugar: 42, salt: 2000, satFat: 19, coffee: 4 },
-        micros: { fiber: 14, vitamin: 3, sugar: 12, salt: 1150, satFat: 8, coffee: 1 },
+        micros: { fiber: 0, vitamin: 0, sugar: 0, salt: 0, satFat: 0, coffee: 0 },
         weeklyStrip: [
-          { day: 'Jum', status: 'ok' },
-          { day: 'Sab', status: 'over' },
-          { day: 'Min', status: 'ok' },
-          { day: 'Sen', status: 'ok' },
-          { day: 'Sel', status: 'over' },
-          { day: 'Rab', status: 'ok' },
+          { day: 'Jum', status: 'empty' },
+          { day: 'Sab', status: 'empty' },
+          { day: 'Min', status: 'empty' },
+          { day: 'Sen', status: 'empty' },
+          { day: 'Sel', status: 'empty' },
+          { day: 'Rab', status: 'empty' },
           { day: 'Kam', status: 'today' }
         ],
-        entries: [
-          { id: 'c1', name: 'Matcha Oat Latte (Low Sugar)', source: 'Manual', kcal: 165, protein: 4, carbs: 24, fat: 5, time: '08:30', photo: '' },
-          { id: 'c2', name: 'Nasi Ayam Teriyaki + Sayur', source: 'Foto AI', kcal: 540, protein: 32, carbs: 64, fat: 16, time: '12:45', photo: '' },
-          { id: 'c3', name: 'Fitbar Multigrain (Barcode)', source: 'Barcode', kcal: 110, protein: 2, carbs: 18, fat: 3, time: '16:00', photo: '' }
-        ]
+        entries: []
       },
       lifehub: {
         calYear: 2026,
         calMonth: 11,
         customEvents: [],
-        schedule: [
-          { id: 's1', day: 'Senin', time: '07:00', activity: 'Pilates Mat 30 Menit', done: true },
-          { id: 's2', day: 'Rabu', time: '18:00', activity: 'Jogging Santai 4 km', done: true },
-          { id: 's3', day: 'Jumat', time: '17:30', activity: 'Gym — Upper Body & Core', done: false },
-          { id: 's4', day: 'Minggu', time: '08:00', activity: 'Yoga Stretching', done: false }
-        ],
+        schedule: [],
         activeWorkout: {
-          title: 'Upper Body & Core (Hevy Mode)',
+          title: '',
           running: false,
           elapsedSeconds: 0,
-          exercises: [
-            { id: 'ex1', name: 'Lat Pulldown', sets: [{ kg: 25, reps: 12, done: true }, { kg: 25, reps: 12, done: false }, { kg: 30, reps: 10, done: false }] },
-            { id: 'ex2', name: 'Dumbbell Shoulder Press', sets: [{ kg: 6, reps: 12, done: false }, { kg: 6, reps: 12, done: false }] },
-            { id: 'ex3', name: 'Seated Cable Row', sets: [{ kg: 20, reps: 12, done: false }, { kg: 20, reps: 12, done: false }] }
-          ]
+          exercises: []
         },
-        completedSessions: [
-          { id: 'cs1', title: 'Lower Body Strength', date: '2026-12-08', durationMin: 48, totalSets: 12 }
-        ],
+        completedSessions: [],
         strava: {
           connected: false,
-          athlete: 'Mel',
-          activities: [
-            { id: 'st1', name: 'Morning Run · Taman Lalu Lintas', type: 'Run', distKm: 4.2, durationMin: 28, pace: '6:40 /km', date: '2026-12-09' }
-          ]
+          athlete: '',
+          activities: []
         },
         sleep: {
-          device: 'HUAWEI Band 9',
-          lastNight: { bedTime: '23:15', wakeTime: '06:30', totalMin: 435, score: 84, deepMin: 105, lightMin: 235, remMin: 80, awakeMin: 15 },
-          history: [
-            { date: '2026-12-10', hours: 7.25, score: 84 },
-            { date: '2026-12-09', hours: 6.5, score: 76 }
-          ]
+          device: '',
+          lastNight: { bedTime: '', wakeTime: '', totalMin: 0, score: 0, deepMin: 0, lightMin: 0, remMin: 0, awakeMin: 0 },
+          history: []
         }
       },
       mental: {
-        stateOfMind: 3, // 1..5
-        selectedFeelings: ['Tenang', 'Sedikit Lelah'],
+        stateOfMind: 3,
+        selectedFeelings: [],
         lastScoreMsg: '',
         overthinking: {
           looping: '',
           controllable: 'Ya',
           smallStep: '',
           factNow: '',
-          bodyNeeds: ['Air', 'Istirahat'],
+          bodyNeeds: [],
           gentlerThought: '',
           releaseTonight: ''
         },
-        curhatLogs: [
-          { id: 'mc1', time: 'Kemarin · 21:40', mood: 'Cemas', text: 'Kepala rasanya penuh mikirin target minggu ini.', reply: 'Sangat wajar merasa penuh ketika banyak hal dipikirkan sekaligus. Tarik napas pelan 4 detik, tahan 4 detik, hembuskan 6 detik—kamu tidak harus menyelesaikan semuanya malam ini.' }
-        ]
+        curhatLogs: []
       },
       vacation: {
-        selectedId: 'v1',
-        trips: [
-          {
-            id: 'v1',
-            originName: 'Bandung',
-            originCoords: [-6.9162, 107.5980],
-            destName: 'Yogyakarta',
-            destCoords: [-7.78, 110.375],
-            destination: 'Yogyakarta — Staycation & Kuliner',
-            targetDate: '2027-02-14',
-            savedAmount: 1850000,
-            monthlyPlan: 600000,
-            budgets: [
-              { id: 'b1', category: 'Tiket Kereta PP', amount: 900000 },
-              { id: 'b2', category: 'Hotel 2 Malam', amount: 1400000 },
-              { id: 'b3', category: 'Kuliner & Kafe', amount: 750000 },
-              { id: 'b4', category: 'Transport & Wisata', amount: 450000 }
-            ],
-            itinerary: [
-              { id: 'it1', day: 'Hari 1', time: '09:30', plan: 'Tiba di Stasiun Tugu, sarapan Gudeg & check-in hotel' },
-              { id: 'it2', day: 'Hari 1', time: '16:00', plan: 'Coffee hopping area Prawirotaman & belanja batik' },
-              { id: 'it3', day: 'Hari 2', time: '08:00', plan: 'Jalan pagi ke Tamansari & wisata kuliner siang' }
-            ]
-          },
-          {
-            id: 'v2',
-            originName: 'Bandung',
-            originCoords: [-6.9162, 107.5980],
-            destName: 'Bali',
-            destCoords: [-8.65, 115.22],
-            destination: 'Bali — Ubud & Canggu',
-            targetDate: '2027-07-10',
-            savedAmount: 2400000,
-            monthlyPlan: 1000000,
-            budgets: [
-              { id: 'b5', category: 'Tiket Pesawat PP', amount: 2600000 },
-              { id: 'b6', category: 'Villa 3 Malam', amount: 2700000 },
-              { id: 'b7', category: 'Makan & Beach Club', amount: 1500000 }
-            ],
-            itinerary: [
-              { id: 'it4', day: 'Hari 1', time: '13:00', plan: 'Tiba di Ngurah Rai, menuju Ubud & santai di kafe sawah' }
-            ]
-          }
-        ]
+        selectedId: '',
+        trips: []
       }
     };
 
@@ -7860,6 +7687,16 @@ Roti Gandum 22500</textarea>
 
     function renderLiburan() {
       const trip = state.vacation.trips.find(t => t.id === state.vacation.selectedId) || state.vacation.trips[0];
+      if (!trip) {
+        return `
+          <section class="card-surface p-6 text-center space-y-3">
+            <div class="text-3xl">✈️</div>
+            <h2 class="text-base font-bold">Belum ada rencana liburan</h2>
+            <p class="text-xs text-muted">Tambahkan destinasi impianmu untuk mulai menyusun budget, target tabungan, dan itinerary.</p>
+            <button id="btnAddTrip" class="px-4 py-2 rounded-xl text-xs font-semibold accent-bg">+ Tambah Wishlist Liburan</button>
+          </section>
+        `;
+      }
       const totalBudget = trip.budgets.reduce((s, b) => s + b.amount, 0);
       const pct = Math.min(100, Math.round((trip.savedAmount / Math.max(1, totalBudget)) * 100));
       const monthsNeeded = Math.max(0, Math.ceil((totalBudget - trip.savedAmount) / Math.max(1, trip.monthlyPlan)));
