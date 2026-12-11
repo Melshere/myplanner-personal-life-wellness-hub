@@ -486,6 +486,11 @@
 
 /* Detail + modal shell */
 .rb-modal{width:min(94vw,560px);max-height:88vh;display:flex;flex-direction:column;color:var(--text-main)}
+#modalBackdrop.recipe-detail-backdrop{padding:8px}
+#modalCard.recipe-detail-card{width:min(96vw,900px);max-width:none;height:min(92vh,900px);max-height:92vh;overflow:hidden;padding:0}
+#modalCard.recipe-detail-card .rb-modal{width:100%;height:100%;max-height:none;min-height:0}
+#modalCard.recipe-detail-card .rb-mb{min-height:0;overscroll-behavior:contain}
+#modalCard.recipe-detail-card .rb-hero{height:clamp(160px,24vh,260px)}
 .rb-mh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 18px 8px}
 .rb-mb{padding:8px 18px 16px;overflow-y:auto;flex:1}
 .rb-foot{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--border-soft);background:var(--bg-card)}
@@ -1128,6 +1133,8 @@ Object.assign(I18N.en, {
     function openModal(html) {
       const bd = document.getElementById('modalBackdrop');
       const card = document.getElementById('modalCard');
+      bd.classList.remove('recipe-detail-backdrop');
+      card.classList.remove('recipe-detail-card');
       card.innerHTML = html;
       bd.classList.remove('hidden');
       bd.classList.add('flex');
@@ -10445,6 +10452,8 @@ function openRecipeDetail(id) {
       ${rbActionsFor ? `<div class="rb-actions" style="margin:0;justify-content:flex-end">${rbActionsFor(r)}</div>` : ''}
     </div>
   </div>`);
+  document.getElementById('modalBackdrop').classList.add('recipe-detail-backdrop');
+  document.getElementById('modalCard').classList.add('recipe-detail-card');
   lucide.createIcons();
 }
 
