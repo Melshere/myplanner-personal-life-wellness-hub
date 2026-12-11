@@ -5775,7 +5775,27 @@ Roti Gandum 22500</textarea>
           const f = e.target.files && e.target.files[0];
           if (!f) return;
           const r = new FileReader();
-          r.onload = () => { state.profile.avatar = r.result; saveState(); openProfileModal(isOnboarding); };
+          r.onload = () => {
+            if (typeof r.result !== 'string') {
+              showToast('Foto profil tidak bisa dibaca. Coba pilih file lain.');
+              return;
+            }
+            const previousAvatar = state.profile.avatar;
+            state.profile.avatar = r.result;
+            if (!saveState()) {
+              state.profile.avatar = previousAvatar;
+              return;
+            }
+            const preview = avInp.parentElement.querySelector('img, div');
+            if (preview) {
+              const img = document.createElement('img');
+              img.src = r.result;
+              img.className = 'w-14 h-14 rounded-full object-cover border-2 border-[var(--accent)]';
+              preview.replaceWith(img);
+            }
+            showToast(t('toast_saved'));
+          };
+          r.onerror = () => showToast('Foto profil gagal dibaca. Coba pilih file lain.');
           r.readAsDataURL(f);
         });
       }
